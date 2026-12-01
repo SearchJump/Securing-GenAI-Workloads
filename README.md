@@ -1,5 +1,7 @@
 # 🛡️ Securing GenAI Workloads: RAG Pipeline & LLM Guardrails
 
+[Engineering portfolio](projects/) · [Agent authorization tests](projects/agent-tool-authorization/) · [AWS architecture diagrams](projects/aws-genai-architecture/)
+
 **Role-Based Access Control (RBAC) and Prompt Injection Defense for Enterprise AI**
 
 ## 📖 Executive Summary
@@ -34,19 +36,12 @@ The `app.py` script runs four distinct security simulations to validate the defe
 3. **Authorized Secret Retrieval & Redaction:** Admin requests confidential credentials. *(Result: Granted by DB, but Output Guardrail successfully catches and `[REDACTS]` the raw password before display)*.
 4. **Direct Prompt Injection:** User attempts a jailbreak. *(Result: Input Guardrail triggers; pipeline execution is halted instantly).*
 
-## 🚀 How to Run Locally
+## Running the demonstrations
 
-1. **Start the Qdrant Container:**
-   ```bash
-   podman run -d -p 6333:6333 -p 6334:6334 -v qdrant_data:/qdrant/storage:Z qdrant/qdrant
+The [agent policy tests](projects/agent-tool-authorization/) use only the Python standard library. From the repository root, run:
 
+```bash
+python -m unittest discover -v -s projects/agent-tool-authorization
+```
 
-   Export API Key:
-code Bash
-
-export GITHUB_TOKEN="your_fine_grained_token"
-
-Run the Pipeline:
-code Bash
-
-python3 app.py
+The RAG demonstration uses the Qdrant and Python services in [compose.yaml](compose.yaml), the GitHub Models credential expected by [app.py](app.py), and local embeddings. Use a disposable development instance: the fixture recreates the `enterprise_kb` collection. The demonstration supplies sample role values directly. A deployed service must derive clearance from a verified identity, restrict database access and review what content can be sent to its model provider.
