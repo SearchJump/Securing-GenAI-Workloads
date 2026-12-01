@@ -1,11 +1,14 @@
-# Next engineering milestones
+# Verification status
 
-The current release includes the RAG prototype, two AWS design reviews, two tested Python policies, an identity review matrix and a synthetic incident record. The following milestones describe future work and its acceptance criteria.
+The [portfolio index](README.md) links the implementation and review material for each repository.
 
-| Priority | Change | Evidence required to call it complete |
+| Area | Available to reproduce now | Separate evidence still needed |
 | --- | --- | --- |
-| 1 · RAG | Add a disposable in-memory Qdrant fixture to exercise the existing classification filter. | Assert allowed and excluded document IDs for each clearance using deliberately similar texts. The test must run without model-provider credentials. |
-| 2 · Agent authorization | Connect verified caller context, a server-side resource lookup and the decision function through a small service adapter. | Test a permitted read and a denied cross-tenant operation. Record that the denied operation makes zero downstream calls. |
-| 3 · Cloud response | Add a query for the published synthetic incident events. | Reproduce the three workload-B events in UTC order, retain the excluded workload-A evidence and list which hypotheses remain unresolved. |
-| 4 · Cloud identity and networking | Add an access-review evidence template and a minimal private-inference configuration. | Distinguish role assignment from active-session expiry, and network reachability from permission to invoke a model. Account-backed results should identify exactly which checks were performed. |
-| 5 · ML delivery | Read approval and artifact identifiers from a trusted provider adapter. | Use a mocked SageMaker client to verify rejection before deployment and a controlled rollback to the recorded endpoint configuration. |
+| RAG and agent access | In-memory Qdrant regression; caller-to-resource integration tests | Authenticated production identity and retrieval traces with approved disclosure. |
+| Network architecture | CloudFormation endpoint example and structural tests | Private DNS resolution, permitted invocation and a separately observed denial in a real account. |
+| Cloud response and identity | Offline timeline, expected events, recovery exercise, policy and timestamped synthetic review cases | Authorized tenant observations, session revocation timing, and real operator sign-off. |
+| ML delivery and build identity | Mocked registry, promotion and rollback calls; OIDC policy checks | Registry integration, verified artifacts, health monitoring, and operational rollback evidence. |
+| Assistant evaluation | Labeled fixtures, deterministic scorer and intentionally mixed example outputs | Measured runs with a named model and prompt version, observed tool events, and independent labeling. |
+| NemoClaw | Local validation summary and public broker review examples | Target-host runtime trace, integration credentials and shadow operation. |
+
+Synthetic examples contain no client records. Target-host and cloud evidence should be added only after actual observation and sanitization.

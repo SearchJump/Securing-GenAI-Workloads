@@ -1,0 +1,12 @@
+[
+  {
+    "id": 11,
+    "text": "Onboarding: public contact guide.",
+    "classification": "public"
+  },
+  {
+    "id": 12,
+    "text": "Onboarding: internal contact guide.",
+    "classification": "confidential"
+  }
+]

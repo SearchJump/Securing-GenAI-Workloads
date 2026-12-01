@@ -1,13 +1,13 @@
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct, Filter, FieldCondition, MatchValue
-from sentence_transformers import SentenceTransformer
 
 class SecureVectorDB:
-    def __init__(self):
-        # Connect to the local Qdrant container running on your host
-        self.client = QdrantClient(host="127.0.0.1", port=6333)
-        # Load local, CPU-friendly embedding model
-        self.embed_model = SentenceTransformer("all-MiniLM-L6-v2")
+    def __init__(self, client=None, embed_model=None):
+        self.client = client if client is not None else QdrantClient(host="127.0.0.1", port=6333)
+        if embed_model is None:
+            from sentence_transformers import SentenceTransformer
+            embed_model = SentenceTransformer("all-MiniLM-L6-v2")
+        self.embed_model = embed_model
         self.collection_name = "enterprise_kb"
 
     def initialize_collection(self):
@@ -35,7 +35,7 @@ class SecureVectorDB:
         self.client.upsert(collection_name=self.collection_name, points=points)
         print(f"[+] Successfully indexed {len(documents)} documents into Qdrant.")
 
-    def secure_search(self, query_text, user_clearance):
+    def search_points(self, query_text, user_clearance):
         """
         Retrieves vector chunks while enforcing clearance-based metadata filtering.
         This represents the RBAC defense mechanism.
@@ -54,13 +54,13 @@ class SecureVectorDB:
                 ]
             )
 
-      
-# Utilizing Qdrant's modern Universal Query API
         response = self.client.query_points(
             collection_name=self.collection_name,
             query=query_vector,  # query_vector becomes query
             limit=2,
             query_filter=search_filter
         )
-        # Unwrap the points from the response payload
-        return [point.payload["text"] for point in response.points]
+        return response.points
+
+    def secure_search(self, query_text, user_clearance):
+        return [point.payload["text"] for point in self.search_points(query_text, user_clearance)]

@@ -1,7 +1,6 @@
 import os
 from openai import OpenAI
 from database import SecureVectorDB
-from guardrails import GuardrailManager # If imports fail inside toolbox, import directly:
 from guardrails import GuardrailManager
 
 # Initialize OpenAI client to connect to GitHub Models (hosted on Azure AI)
