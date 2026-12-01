@@ -1,5 +1,8 @@
 # Workforce access from Microsoft Entra ID to AWS
 
+[Standalone repository with the latest implementation and verification material](https://github.com/SearchJump/federated-cloud-identity).
+
+
 **Architecture decision record.** A platform team needs temporary AWS account access for engineers and incident responders. Entra ID authenticates the workforce. AWS IAM Identity Center maps a synchronized identity or group to a permission set in a specific account. A cloud role session has its own lifetime.
 
 | Decision | Proposed control | Acceptance case |

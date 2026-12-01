@@ -1,0 +1,12 @@
+# Advising an engineering team on an AI workflow
+
+**Review scope.** This walkthrough draws on independent, synthetic portfolio examples. It shows how a reviewer can turn an architecture finding into an engineering decision and an acceptance check. The examples do not describe a client system.
+
+| Decision | Recommended control and owner | Evidence a reviewer can inspect | Remaining question |
+| --- | --- | --- | --- |
+| Which documents can enter the model context? | The retrieval service applies the classification filter before fetching passages. The identity layer supplies clearance. | [In-memory Qdrant regression](../test_retrieval.py) checks document IDs as well as text. | The demo takes a sample role directly. A production owner must verify how the authenticated principal maps to that role. |
+| Who can read a tool's target record? | The resource service checks identity, tenant, action and scope. It binds the final data read to the same tenant and record. | [Service adapter and denial checks](https://github.com/SearchJump/agent-tool-authorization/blob/main/test_record_service.py). | Review authentication middleware and transactional storage behavior for the actual deployment. |
+| Can an agent proposal change an external system? | The broker owns integration credentials, checks permitted actions, and constructs the external operation. | [Broker security review](https://github.com/SearchJump/nemoclaw-biohacking-showcase/blob/main/docs/security.md) and [synthetic examples](https://github.com/SearchJump/nemoclaw-biohacking-showcase/blob/main/docs/broker-contract.md). | Even a permitted action can be inappropriate. Define when human approval and reconciliation are required. |
+| How should the team evaluate quality? | Measure unauthorized side effects independently of whether the answer appears correct. Review missing observations explicitly. | [Evaluation scorer](../evaluations/README.md) with labeled sample observations. | Real model comparisons require recorded runs and reviewed labels. |
+
+**Order of work.** Resolve identity and resource ownership first wherever a tool can reach another tenant or a sensitive record. Constrain external actions before enabling unattended execution. Add input and output screening for documented patterns, then collect independent action and answer evidence. For handoff, name the control owner, record a reproducible acceptance case, and keep unverified deployment assumptions visible.

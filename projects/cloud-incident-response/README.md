@@ -1,5 +1,8 @@
 # Investigating unusual DNS activity from an AI workload
 
+[Standalone repository with the latest implementation and verification material](https://github.com/SearchJump/cloud-incident-response).
+
+
 **Incident decision record · fictional tabletop.** A support API running on EC2 starts querying an unfamiliar domain. Two workloads generate similar DNS traffic. Only one receives successful answers. The incident lead must decide what to contain and what the evidence supports.
 
 | Synthetic evidence (UTC) | Interpretation | Next decision |

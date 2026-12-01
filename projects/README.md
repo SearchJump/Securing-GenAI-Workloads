@@ -14,4 +14,6 @@ Nicolas Medina · [About](https://ryuusei-56b292.gitlab.io/about/) · [Observato
 | Assistant evaluation | [Scoring rules and sample run](../evaluations/README.md) | Unauthorized actions, evidence-supported answers, missing metrics and unsupported claims are reported separately. |
 | Spanish document automation | [Templates and demo](https://github.com/SearchJump/ai-document-automation-system) | Intake and scheduled reporting examples for an Argentine accounting workflow. |
 
-[Verification status and remaining evidence](NEXT.md)
+[AI workflow assessment and engineering handoff](agent-security-review.md) · [Verification status and remaining evidence](NEXT.md)
+
+[Context-aware scheduling preview](https://github.com/SearchJump/Context-Aware-Multi-Agent-Resource-Allocation-Framework/blob/main/scoring-preview.json) is an additional credential-free example of multi-agent priority scoring.

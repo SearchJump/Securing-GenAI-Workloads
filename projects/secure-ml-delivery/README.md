@@ -1,5 +1,8 @@
 # Approval and rollback for a SageMaker inference release
 
+[Standalone repository with the latest implementation and verification material](https://github.com/SearchJump/secure-ml-delivery).
+
+
 **Design record.** An application must invoke one approved model endpoint. The training job, release pipeline, endpoint container and application have different responsibilities. This release checklist identifies the evidence an operator needs before promoting a model.
 
 | Stage | Permission or boundary | Release evidence |

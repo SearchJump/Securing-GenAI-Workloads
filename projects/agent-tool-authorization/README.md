@@ -1,5 +1,8 @@
 # Authorizing a tool call after authentication
 
+[Standalone repository with the latest implementation and verification material](https://github.com/SearchJump/agent-tool-authorization).
+
+
 **What this project demonstrates.** A valid token lets a request reach a gateway. A downstream component still has to decide whether the caller may perform a particular action on a particular tenant's resource. The included Python example makes that decision for a single read-only tool.
 
 | Component | Responsibility |

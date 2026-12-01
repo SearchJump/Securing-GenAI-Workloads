@@ -1,5 +1,8 @@
 # Two AWS architectures for generative AI security
 
+[Standalone repository with the latest implementation and verification material](https://github.com/SearchJump/aws-genai-security-architecture).
+
+
 An application can receive a valid HTTPS request, authenticate the caller, and still disclose the wrong document to a model. These two reference designs examine different parts of that request. The first follows content and permissions through the application. The second follows packets and service identities through a VPC.
 
 | Design review | Decision it supports |
