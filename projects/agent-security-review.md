@@ -1,6 +1,6 @@
-# Advising an engineering team on an AI workflow
+# Security review of AI retrieval and tool execution
 
-**Review scope.** This walkthrough draws on independent, synthetic portfolio examples. It shows how a reviewer can turn an architecture finding into an engineering decision and an acceptance check. The examples do not describe a client system.
+This design review uses synthetic cases from independent projects. Each entry identifies a security decision, the component responsible for enforcing it, and the evidence an engineer can inspect.
 
 | Decision | Recommended control and owner | Evidence a reviewer can inspect | Remaining question |
 | --- | --- | --- | --- |
