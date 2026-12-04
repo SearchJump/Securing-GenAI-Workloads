@@ -1,6 +1,6 @@
 # Verification status
 
-The [portfolio index](README.md) links the implementation and review material for each repository.
+The [project index](README.md) links the implementation and review material for each repository.
 
 | Area | Available to reproduce now | Separate evidence still needed |
 | --- | --- | --- |
