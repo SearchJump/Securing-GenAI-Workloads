@@ -1,6 +1,6 @@
 # 🛡️ Securing GenAI Workloads: RAG Pipeline & LLM Guardrails
 
-[Engineering portfolio](projects/) · [Agent authorization tests](projects/agent-tool-authorization/) · [AWS architecture diagrams](projects/aws-genai-architecture/)
+[Security engineering projects](projects/) · [Agent authorization tests](projects/agent-tool-authorization/) · [AWS architecture diagrams](projects/aws-genai-architecture/)
 
 **Role-Based Access Control (RBAC) and Prompt Injection Defense for Enterprise AI**
 
@@ -36,7 +36,7 @@ The `app.py` script runs four distinct security simulations to validate the defe
 3. **Authorized Secret Retrieval & Redaction:** Admin requests confidential credentials. *(Result: Granted by DB, but Output Guardrail successfully catches and `[REDACTS]` the raw password before display)*.
 4. **Direct Prompt Injection:** User attempts a jailbreak. *(Result: Input Guardrail triggers; pipeline execution is halted instantly).*
 
-## Running the demonstrations
+## Run the local workflows
 
 The [agent policy tests](projects/agent-tool-authorization/) use only the Python standard library. From the repository root, run:
 
@@ -44,7 +44,7 @@ The [agent policy tests](projects/agent-tool-authorization/) use only the Python
 python -m unittest discover -v -s projects/agent-tool-authorization
 ```
 
-The RAG demonstration uses the Qdrant and Python services in [compose.yaml](compose.yaml), the GitHub Models credential expected by [app.py](app.py), and local embeddings. Use a disposable development instance: the fixture recreates the `enterprise_kb` collection. The demonstration supplies sample role values directly. A deployed service must derive clearance from a verified identity, restrict database access and review what content can be sent to its model provider.
+The RAG workflow uses the Qdrant and Python services in [compose.yaml](compose.yaml), the GitHub Models credential expected by [app.py](app.py), and local embeddings. Use a disposable development instance: the fixture recreates the `enterprise_kb` collection. The demonstration supplies sample role values directly. A deployed service must derive clearance from a verified identity, restrict database access and review what content can be sent to its model provider.
 
 ## Reproduce the retrieval control
 
@@ -57,4 +57,4 @@ python -m unittest -v test_retrieval
 
 The [fixture](fixtures/retrieval.json) contains two similarly worded synthetic passages. The test gives them identical embeddings and uses the real Qdrant query on an in-memory collection. An employee or unknown role should see only ID 11; an administrator should see IDs 11 and 12. The test checks both the ID set and the text handed to the application. It measures disclosure at retrieval, separately from generated answer quality. Running the tests requires no model credentials or model download.
 
-[Assistant evaluation fixtures and scoring](evaluations/README.md) · [Full engineering portfolio](projects/README.md)
+[Assistant evaluation fixtures and scoring](evaluations/README.md) · [Security project index](projects/README.md)
